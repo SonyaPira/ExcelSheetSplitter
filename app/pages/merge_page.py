@@ -1,5 +1,8 @@
 import customtkinter as ctk
+from tkinter import messagebox, filedialog
 
+from core.file_dialog import select_excel_files
+from services.excel_merger import merge_excel_files
 
 class MergePage(ctk.CTkFrame):
 
@@ -9,6 +12,67 @@ class MergePage(ctk.CTkFrame):
         self.selected_files = []
 
         self.build_ui()
+
+    def add_files(self):
+
+        files = select_excel_files()
+
+        if not files:
+            return
+
+        self.selected_files = list(files)
+
+        self.files_box.delete("1.0", "end")
+
+        for file in self.selected_files:
+            self.files_box.insert("end", file + "\n")
+
+
+    def clear_files(self):
+
+        self.selected_files.clear()
+
+        self.files_box.delete("1.0", "end")
+
+
+    def merge_files(self):
+
+        if not self.selected_files:
+            messagebox.showwarning(
+                "Warning",
+                "Please select Excel files."
+            )
+            return
+
+        output_file = filedialog.asksaveasfilename(
+            title="Save merged file",
+            defaultextension=".xlsx",
+            filetypes=[
+                ("Excel Files", "*.xlsx")
+            ]
+        )
+
+        if not output_file:
+            return
+
+        try:
+
+            merge_excel_files(
+                self.selected_files,
+                output_file
+            )
+
+            messagebox.showinfo(
+                "Completed",
+                "Files merged successfully."
+            )
+
+        except Exception as e:
+
+            messagebox.showerror(
+                "Error",
+                str(e)
+            )
 
     def build_ui(self):
 
@@ -40,7 +104,8 @@ class MergePage(ctk.CTkFrame):
 
         add_btn = ctk.CTkButton(
             self,
-            text="Add Files"
+            text="Add Files",
+            command=self.add_files
         )
 
         add_btn.grid(
@@ -51,7 +116,8 @@ class MergePage(ctk.CTkFrame):
 
         remove_btn = ctk.CTkButton(
             self,
-            text="Remove Selected"
+            text="Clear Files",
+            command=self.clear_files
         )
 
         remove_btn.grid(
@@ -64,7 +130,8 @@ class MergePage(ctk.CTkFrame):
             self,
             text="Merge",
             width=180,
-            height=45
+            height=45,
+            command=self.merge_files
         )
 
         merge_btn.grid(

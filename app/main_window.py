@@ -7,7 +7,7 @@ from core.file_dialog import (
 )
 
 from services.excel_splitter import split_excel_workbook
-
+from app.pages.merge_page import MergePage
 
 ctk.set_appearance_mode("System")
 ctk.set_default_color_theme("blue")
@@ -45,6 +45,66 @@ class MainWindow(ctk.CTk):
             "Completed",
             "Workbook split successfully."
         )
+
+
+    def clear_content(self):
+        for widget in self.content.winfo_children():
+            widget.destroy()
+
+
+    def show_home(self):
+
+        self.clear_content()
+
+        center = ctk.CTkFrame(
+            self.content,
+            fg_color="transparent"
+        )
+
+        center.pack(expand=True)
+
+        title = ctk.CTkLabel(
+            center,
+            text="Business Automation",
+            font=("Segoe UI", 28, "bold")
+        )
+
+        title.pack(pady=(0, 10))
+
+        subtitle = ctk.CTkLabel(
+            center,
+            text="Choose a tool from the left panel",
+            font=("Segoe UI", 16)
+        )
+
+        subtitle.pack()
+
+        exit_btn = ctk.CTkButton(
+            self.content,
+            text="Exit",
+            width=120,
+            command=self.destroy
+        )
+
+        exit_btn.pack(
+            side="bottom",
+            anchor="e",
+            padx=30,
+            pady=30
+        )
+
+
+    def show_merge_page(self):
+
+        self.clear_content()
+
+        page = MergePage(self.content)
+
+        page.pack(
+            fill="both",
+            expand=True
+        )
+    
 
     def build_ui(self):
 
@@ -96,7 +156,8 @@ class MainWindow(ctk.CTk):
             text="🔗 Merge Files",
             width=180,
             height=48,
-            font=("Segoe UI", 15, "bold")
+            font=("Segoe UI", 15, "bold"),
+            command=self.show_merge_page
         )
 
         merge_btn.grid(
@@ -122,46 +183,6 @@ class MainWindow(ctk.CTk):
         self.content.grid_columnconfigure(0, weight=1)
         self.content.grid_rowconfigure(0, weight=1)
         self.content.grid_rowconfigure(1, weight=0)
+        
+        self.show_home()
 
-        center = ctk.CTkFrame(
-            self.content,
-            fg_color="transparent"
-        )
-
-        center.grid(
-            row=0,
-            column=0
-        )
-
-        title = ctk.CTkLabel(
-            center,
-            text="Business Automation",
-            font=("Segoe UI", 28, "bold")
-        )
-
-        title.pack(pady=(0, 10))
-
-        subtitle = ctk.CTkLabel(
-            center,
-            text="Choose a tool from the left panel",
-            font=("Segoe UI", 16)
-        )
-
-        subtitle.pack()
-
-        exit_btn = ctk.CTkButton(
-            self.content,
-            text="Exit",
-            width=120,
-            height=40,
-            font=("Segoe UI", 13),
-            command=self.destroy
-        )
-
-        exit_btn.grid(
-            row=1,
-            column=0,
-            sticky="se",
-            padx=30,
-            pady=30
-        )
