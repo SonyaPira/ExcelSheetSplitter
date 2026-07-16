@@ -1,29 +1,41 @@
-from excel_splitter import split_excel_workbook
-from file_dialog import (
-    select_excel_file,
-    select_output_folder
-)
+from ..services.excel_splitter import split_excel_workbook
+from ..services.excel_merger import merge_excel_files
+from core.file_dialog import select_excel_files, select_output_folder
 
+print("=== Sonya Pira Business Automation ===")
+print("1. Split Excel Workbook")
+print("2. Merge Excel Files")
 
-def main():
+choice = input("Choose an option (1/2): ")
 
-    input_file = select_excel_file()
+if choice == "1":
+    split_excel_workbook(
+        "data/Online-Store-Orders.xlsx",
+        "output"
+    )
 
-    if not input_file:
-        print("No Excel file selected.")
-        return
+elif choice == "2":
+    while True:
+        files = select_excel_files()
+
+        if not files:
+            print("No files selected.")
+            exit()
+
+        if len(files) >= 2:
+            break
+
+    print("Please select at least two Excel files.")
 
     output_folder = select_output_folder()
 
     if not output_folder:
         print("No output folder selected.")
-        return
+        exit()
 
-    split_excel_workbook(
-        input_file,
-        output_folder
-    )
+    output_file = f"{output_folder}/merged.xlsx"
 
+    merge_excel_files(files, output_file)
 
-if __name__ == "__main__":
-    main()
+else:
+    print("Invalid option.")

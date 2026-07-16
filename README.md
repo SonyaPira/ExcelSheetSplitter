@@ -56,6 +56,19 @@ python src/main.py
 - Export Log
 - Executable (.exe)
 
+## Roadmap
+
+### Version 0.1
+- Split Excel workbook into separate sheets ✅
+
+### Planned Features
+
+- Split by row count
+- Merge Excel files
+- Data cleaning
+- Export to CSV
+- Excel report generation
+
 ## Author
 
 Sonya Pira
